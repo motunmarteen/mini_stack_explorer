@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Session Data</title>
+</head>
+<body>
+    <h1>Clearing Stacks Session Data...</h1>
+    <p>This will clear any corrupted session data from your browser.</p>
+    <script>
+        // Clear all Stacks-related session data
+        const keysToRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (key && (key.includes('stacks') || key.includes('connect') || key.includes('session'))) {
+                keysToRemove.push(key);
+            }
+        }
+        
+        keysToRemove.forEach(key => {
+            localStorage.removeItem(key);
+            console.log('Removed:', key);
+        });
+        
+        // Also clear sessionStorage
+        sessionStorage.clear();
+        
+        console.log('Session data cleared!');
+        document.body.innerHTML = '<h1>Session data cleared!</h1><p>You can now close this tab and return to your app.</p>';
+    </script>
+</body>
+</html>

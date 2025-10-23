@@ -1,0 +1,12 @@
+{
+  "name": "Stacks Account History",
+  "start_url": "/",
+  "description": "View your Stacks account history and transactions",
+  "icons": [
+    {
+      "src": "https://cryptologos.cc/logos/stacks-stx-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
